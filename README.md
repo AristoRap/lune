@@ -33,6 +33,7 @@ lune init my_app                     # vanilla JS + Vite
 lune init my_app --template vue      # Vue 3 + Vite
 lune init my_app --template svelte   # Svelte 5 + Vite
 cd my_app
+shards install && (cd frontend && npm install)
 lune dev
 ```
 

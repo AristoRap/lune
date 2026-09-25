@@ -32,12 +32,11 @@ lune init <APP_NAME> [flags]
 
 **Flags:**
 
-| Flag              | Short | Default   | Description                                                       |
-| ----------------- | ----- | --------- | ----------------------------------------------------------------- |
-| `--template`      | `-t`  | `vanilla` | Frontend template to use. Options: `vanilla`, `vue`, `svelte`     |
-| `--force`         | `-f`  | `false`   | Delete and reinitialize the app directory from scratch            |
-| `--skip-existing` | `-k`  | `false`   | Skip files that already exist instead of failing                  |
-| `--skip-install`  | `-s`  | `false`   | Skip running `shards install` and `npm install` after scaffolding |
+| Flag              | Short | Default   | Description                                                   |
+| ----------------- | ----- | --------- | ------------------------------------------------------------- |
+| `--template`      | `-t`  | `vanilla` | Frontend template to use. Options: `vanilla`, `vue`, `svelte` |
+| `--force`         | `-f`  | `false`   | Delete and reinitialize the app directory from scratch        |
+| `--skip-existing` | `-k`  | `false`   | Skip files that already exist instead of failing              |
 
 **Examples:**
 
@@ -53,10 +52,9 @@ lune init my_app --template svelte
 
 # Re-scaffold over an existing directory
 lune init my_app --force
-
-# Scaffold without running install (useful in CI)
-lune init my_app --skip-install
 ```
+
+`lune init` does not run `git init`, `shards install`, or `npm install`; run them yourself after scaffolding.
 
 ---
 

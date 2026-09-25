@@ -10,6 +10,7 @@
 
 ### Removed
 
+- **Automatic setup in `lune init`** _(breaking)_. `init` no longer runs `git init`, `shards install`, or `npm install`, and the `--skip-install` flag is gone. It prints the follow-up commands instead.
 - **Window defaults in `lune.yml`** _(breaking)_. The `window:` section no longer configures the runtime window. Move title, dimensions, size constraints, `resizable`, `devtools`, and `remember_frame` settings into the `Lune.run` options block. `Lune::Config::Window`, `Config#window`, and `Options#apply` have been removed.
 
 ### Internal

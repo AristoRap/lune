@@ -98,6 +98,15 @@ my_app/
 └── shard.yml
 ```
 
+`lune init` does not run `git init`, `shards install`, or `npm install`. Do that yourself:
+
+```sh
+cd my_app
+git init                        # optional
+shards install
+(cd frontend && npm install)
+```
+
 ---
 
 ## Start the dev server

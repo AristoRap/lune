@@ -14,7 +14,6 @@ module LuneCLI
           short: "Initialize a new Lune app",
           long: "Initialize a new Lune app in the current directory."
         )
-        command.flags.bool("skip-install", 's', false, "Skip running shards install and npm install")
         command.flags.string("template", 't', "vanilla", "Template to use [vanilla|vue|svelte]")
         command.flags.bool("force", 'f', false, "Delete the app directory and reinitialize from scratch")
         command.flags.bool("skip-existing", 'k', false, "Skip existing files instead of failing")
@@ -27,17 +26,18 @@ module LuneCLI
 
         command.on_run do |cmd, args|
           app_name = sanitize_app_name(args.first)
-          skip_install = cmd.bool_flag("skip-install")
           template = cmd.string_flag("template")
           force = cmd.bool_flag("force")
           skip_existing = cmd.bool_flag("skip-existing")
-          ctx = Context.new(app_name, skip_install: skip_install, template: template)
+          ctx = Context.new(app_name, template: template)
 
           Lune.logger.info { "Initializing new Lune app '#{app_name}'..." }
 
           if run(ctx, force: force, skip_existing: skip_existing)
             Lune.logger.info { "Done! To get started:" }
             Lune.logger.info { "  cd #{app_name}" }
+            Lune.logger.info { "  shards #{shards_install_args.join(" ")}" }
+            Lune.logger.info { "  (cd #{ctx.frontend_dir} && #{NPM_CMD} install)" }
             Lune.logger.info { "  lune dev" }
           else
             raise Argy::Error.new("Init failed")
@@ -57,11 +57,6 @@ module LuneCLI
         inject_dependency(File.join(ctx.app_name, "shard.yml"))
         scaffold_shared(ctx)
         scaffold_frontend(ctx)
-
-        unless ctx.skip_install
-          run_shards_install(ctx.app_name)
-          run_npm_install(ctx.app_name, ctx.frontend_dir)
-        end
 
         gitignore_path = File.join(ctx.app_name, ".gitignore")
         File.write(
@@ -94,6 +89,8 @@ module LuneCLI
 
       private def scaffold_crystal(app_name : String, skip_existing : Bool = false)
         Lune.logger.debug { "Running crystal init app #{app_name}" }
+        git_dir = File.join(app_name, ".git")
+        had_git = Dir.exists?(git_dir)
         crystal_args = ["init", "app", app_name]
         crystal_args << "--skip-existing" if skip_existing
         status = Process.run(
@@ -103,6 +100,9 @@ module LuneCLI
           error: Process::Redirect::Inherit
         )
         raise Argy::Error.new("crystal init failed") unless status.success?
+
+        # `crystal init` always runs `git init`; leave repository setup to the user.
+        FileUtils.rm_rf(git_dir) if !had_git && Dir.exists?(git_dir)
       end
 
       def inject_dependency(shard_yml_path : String)
@@ -160,31 +160,6 @@ module LuneCLI
           args << "--skip-postinstall"
         {% end %}
         args
-      end
-
-      private def run_shards_install(app_name : String)
-        Lune.logger.info { "Running shards install..." }
-        status = Process.run(
-          "shards", shards_install_args,
-          chdir: app_name,
-          input: Process::Redirect::Inherit,
-          output: Process::Redirect::Inherit,
-          error: Process::Redirect::Inherit
-        )
-        raise Argy::Error.new("shards install failed") unless status.success?
-      end
-
-      private def run_npm_install(app_name : String, frontend_dir : String)
-        Lune.logger.info { "Running npm install..." }
-        program, args = LuneCLI::ProcessSpawn.wrap(NPM_CMD, ["install"])
-        status = Process.run(
-          program, args,
-          chdir: File.join(app_name, frontend_dir),
-          input: Process::Redirect::Inherit,
-          output: Process::Redirect::Inherit,
-          error: Process::Redirect::Inherit
-        )
-        raise Argy::Error.new("npm install failed") unless status.success?
       end
 
       private def write_resource(path : String, content : String) : Nil
