@@ -32,11 +32,11 @@ lune init <APP_NAME> [flags]
 
 **Flags:**
 
-| Flag              | Short | Default   | Description                                                   |
-| ----------------- | ----- | --------- | ------------------------------------------------------------- |
-| `--template`      | `-t`  | `vanilla` | Frontend template to use. Options: `vanilla`, `vue`, `svelte` |
-| `--force`         | `-f`  | `false`   | Delete and reinitialize the app directory from scratch        |
-| `--skip-existing` | `-k`  | `false`   | Skip files that already exist instead of failing              |
+| Flag              | Short | Default   | Description                                                                |
+| ----------------- | ----- | --------- | -------------------------------------------------------------------------- |
+| `--template`      | `-t`  | `vanilla` | Frontend template to use. Options: `vanilla`, `vue`, `svelte`, `sveltekit` |
+| `--force`         | `-f`  | `false`   | Delete and reinitialize the app directory from scratch                     |
+| `--skip-existing` | `-k`  | `false`   | Skip files that already exist instead of failing                           |
 
 **Examples:**
 
@@ -49,6 +49,9 @@ lune init my_app --template vue
 
 # Scaffold with Svelte 5 template
 lune init my_app --template svelte
+
+# Scaffold with SvelteKit (static adapter, hash routing)
+lune init my_app --template sveltekit
 
 # Re-scaffold over an existing directory
 lune init my_app --force

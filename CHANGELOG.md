@@ -4,6 +4,7 @@
 
 ### Added
 
+- **SvelteKit starter template.** `lune init my_app --template sveltekit` scaffolds a SvelteKit + `adapter-static` frontend that mirrors the other starters (greet + counter bindings). Routes use hash routing so Lune can serve exact asset paths; SSR and prerendering are off.
 - **Window drag exclusions.** Draggable containers preserve standard controls, editable regions, charts, dialogs, and scrollbars. Use inline `false`, `0`, or `no-drag` on the configured drag property to exclude a subtree, or customize the new `window.drag_exclude` selector. Drag detection respects shadow DOM paths and ignores modified/non-primary clicks.
 - **macOS native toolbar styles.** `opts.mac.toolbar_style` attaches an empty native toolbar with an `Automatic`, `Expanded`, `Preference`, `Unified`, or `UnifiedCompact` layout. The default `nil` preserves existing window chrome. Explicit styles require macOS 11+; older versions use the system's default toolbar layout. Ignored on Linux and Windows.
 - **Menu presence query.** `Lune::Options::Menu#present?` reports whether the menu contains top-level items; `any?` remains available as an alias.

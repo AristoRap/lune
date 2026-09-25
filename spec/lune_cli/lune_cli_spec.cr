@@ -462,6 +462,11 @@ describe LuneCLI do
       svelte.should contain("api.Welcome.greet({ name: name.trim() })")
       svelte.should contain("api.Counter.inc({ value: count })")
       svelte.should contain("api.Counter.dec({ value: count })")
+
+      sveltekit = LuneCLI::Scaffolds::SvelteKitPage.new(ctx).to_h[:rendered]
+      sveltekit.should contain("api.Welcome.greet({ name: name.trim() })")
+      sveltekit.should contain("api.Counter.inc({ value: count })")
+      sveltekit.should contain("api.Counter.dec({ value: count })")
     end
   end
 

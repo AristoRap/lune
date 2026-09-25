@@ -35,7 +35,7 @@ Structural improvements that unlock whole categories of apps.
 - [ ] **Auto-updater** — in-app update checks and installs driven by a manifest URL; Sparkle on macOS, equivalent on Linux / Windows.
 - [ ] **Windows release artifact** — `release.yml` is Linux + macOS arm64 only. Windows CI now performs a full MSVC build and link with Crystal 1.21 plus the required WebView2/sqlite native libraries. The remaining product decision is whether to ship `lune.exe` bare and document the `webview.dll` / `sqlite3.dll` runtime prerequisites, or zip it with the sidecar DLLs.
 - [ ] **Splash screen** — show a configurable loading view while the Crystal runtime and frontend initialise.
-- [ ] **Additional templates** — Svelte, React + TypeScript.
+- [ ] **Additional templates** — React + TypeScript.
 
 ---
 

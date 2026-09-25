@@ -1,0 +1,16 @@
+import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
+import adapter from "@sveltejs/adapter-static";
+
+export default {
+  preprocess: vitePreprocess(),
+  kit: {
+    adapter: adapter({
+      pages: "dist",
+      assets: "dist",
+    }),
+    // Lune serves exact asset paths, so routes stay in the URL fragment
+    // (`#/about`). Hash routing also disables SSR and prerendering; keep data
+    // in Crystal and call it through the generated `lunejs` bindings.
+    router: { type: "hash" },
+  },
+};

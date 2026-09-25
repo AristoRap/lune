@@ -25,5 +25,5 @@ features:
   - title: macOS, Linux & Windows
     details: Uses the native WebView on each platform — WKWebView on macOS, WebKitGTK on Linux, WebView2 on Windows. No extra runtime to install.
   - title: Familiar frontend tooling
-    details: Works with any Vite-based frontend — Vanilla JS, Vue, React, Svelte. Templates for Vanilla and Vue ship out of the box.
+    details: Works with any Vite-based frontend — Vanilla JS, Vue, React, Svelte. Templates for Vanilla, Vue, Svelte and SvelteKit ship out of the box.
 ---

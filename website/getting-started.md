@@ -80,6 +80,7 @@ shards install
 lune init my_app                          # defaults to vanilla template
 lune init my_app --template vue           # Vue 3 + Vite
 lune init my_app --template svelte        # Svelte 5 + Vite
+lune init my_app --template sveltekit     # SvelteKit + adapter-static (hash routing)
 lune init my_app --template vanilla       # Vanilla JS + Vite
 ```
 

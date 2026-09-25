@@ -1,0 +1,9 @@
+<script>
+  import "../style.css";
+
+  let { children } = $props();
+</script>
+
+<svelte:head><title><%= @ctx.app_name %></title></svelte:head>
+
+{@render children()}

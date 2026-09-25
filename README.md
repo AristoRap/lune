@@ -32,6 +32,7 @@ Full docs live at the project `website` folder
 lune init my_app                     # vanilla JS + Vite
 lune init my_app --template vue      # Vue 3 + Vite
 lune init my_app --template svelte   # Svelte 5 + Vite
+lune init my_app --template sveltekit # SvelteKit (static, hash routing)
 cd my_app
 shards install && (cd frontend && npm install)
 lune dev

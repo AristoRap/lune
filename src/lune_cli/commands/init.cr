@@ -3,6 +3,7 @@ require "../scaffolds/shared"
 require "../scaffolds/vanilla"
 require "../scaffolds/vue"
 require "../scaffolds/svelte"
+require "../scaffolds/sveltekit"
 require "../context"
 
 module LuneCLI
@@ -14,7 +15,7 @@ module LuneCLI
           short: "Initialize a new Lune app",
           long: "Initialize a new Lune app in the current directory."
         )
-        command.flags.string("template", 't', "vanilla", "Template to use [vanilla|vue|svelte]")
+        command.flags.string("template", 't', "vanilla", "Template to use [vanilla|vue|svelte|sveltekit]")
         command.flags.bool("force", 'f', false, "Delete the app directory and reinitialize from scratch")
         command.flags.bool("skip-existing", 'k', false, "Skip existing files instead of failing")
 
@@ -61,10 +62,14 @@ module LuneCLI
         gitignore_path = File.join(ctx.app_name, ".gitignore")
         File.write(
           gitignore_path,
-          File.read(gitignore_path) + "\n#{ctx.frontend_dir}/dist/\n#{ctx.frontend_dir}/lunejs/\nnode_modules/\nbuild/bin/\n.lune-dev\n.lune-dev.dwarf\n"
+          File.read(gitignore_path) + "\n#{ctx.frontend_dir}/dist/\n#{ctx.frontend_dir}/lunejs/\n#{sveltekit_ignore(ctx)}node_modules/\nbuild/bin/\n.lune-dev\n.lune-dev.dwarf\n"
         )
 
         true
+      end
+
+      private def sveltekit_ignore(ctx : Context) : String
+        ctx.template == "sveltekit" ? "#{ctx.frontend_dir}/.svelte-kit/\n" : ""
       end
 
       private def check_crystal!
@@ -138,9 +143,10 @@ module LuneCLI
         frontend_dir = File.join(ctx.app_name, ctx.frontend_dir)
 
         template_scaffolds = case ctx.template
-                             when "vanilla" then LuneCLI::Scaffolds::Vanilla.new(ctx)
-                             when "vue"     then LuneCLI::Scaffolds::Vue.new(ctx)
-                             when "svelte"  then LuneCLI::Scaffolds::Svelte.new(ctx)
+                             when "vanilla"   then LuneCLI::Scaffolds::Vanilla.new(ctx)
+                             when "vue"       then LuneCLI::Scaffolds::Vue.new(ctx)
+                             when "svelte"    then LuneCLI::Scaffolds::Svelte.new(ctx)
+                             when "sveltekit" then LuneCLI::Scaffolds::SvelteKit.new(ctx)
                              else
                                raise Argy::Error.new("Unknown template: #{ctx.template}")
                              end
